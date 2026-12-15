@@ -60,6 +60,7 @@ jobs:
           cp -a lib/premium build-source/lib/
           cp lib/screens/about_screen.dart build-source/lib/screens/about_screen.dart
           cp lib/screens/profile_screen.dart build-source/lib/screens/profile_screen.dart
+          mkdir -p build-source/tool
           cp tool/make_promo.py build-source/tool/make_promo.py
 
       - name: Install dependencies and build
