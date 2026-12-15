@@ -12,11 +12,10 @@ import '../widgets/entrance.dart';
 import '../widgets/ui_kit.dart';
 
 const kAppVersion = '2.8.0';
-const _kAuthor = 'InlitX';
-const _kAuthorUrl = 'https://github.com/InlitX';
 const _kRepoUrl = 'https://github.com/InlitX/GymMane';
-const _kKofiUrl = 'https://ko-fi.com/inlitx';
-const _kMail = 'inlitxx@gmail.com';
+const _kGitHub = 'https://github.com/tohir12';
+const _kTelegram = 'https://t.me/toha_boi';
+const _kMail = 'zowox38@gmail.com';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key, this.embedded = false});
@@ -85,13 +84,13 @@ class AboutScreen extends StatelessWidget {
         const SizedBox(height: 26),
         _sectionLabel(gc, t.aboutContact),
         const SizedBox(height: 10),
-        _link(gc, PhosphorIconsRegular.heart, t.madeWithLoveBy, _kAuthor, _kAuthorUrl),
+        _link(gc, PhosphorIconsRegular.githubLogo, 'GitHub', 'tohir12', _kGitHub),
         const SizedBox(height: 10),
         _link(gc, PhosphorIconsRegular.envelopeSimple, t.writeToMe, _kMail, 'mailto:$_kMail'),
         const SizedBox(height: 10),
         _link(gc, PhosphorIconsRegular.githubLogo, t.sourceCode, 'InlitX/GymMane', _kRepoUrl),
         const SizedBox(height: 10),
-        _link(gc, PhosphorIconsRegular.coffee, t.buyCoffee, 'ko-fi.com/inlitx', _kKofiUrl),
+        _link(gc, PhosphorIconsRegular.paperPlaneTilt, 'Telegram', '@toha_boi', _kTelegram),
         Padding(
           padding: const EdgeInsets.only(top: 18),
           child: Center(child: Text('Based on GymMane by InlitX', style: AppTheme.f(12, color: gc.textTertiary))),

@@ -1,0 +1,77 @@
+name: Build custom arm64 APK
+
+on:
+  push:
+    branches:
+      - "**"
+    paths:
+      - ".github/workflows/build-custom-apk.yml"
+      - "android/app/src/main/AndroidManifest.xml"
+      - "lib/**"
+      - "pubspec.yaml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/build-custom-apk.yml"
+      - "android/app/src/main/AndroidManifest.xml"
+      - "lib/**"
+      - "pubspec.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+
+      - name: Check out GymMane v2.8.0 source
+        uses: actions/checkout@v4
+        with:
+          repository: InlitX/GymMane
+          ref: v2.8.0
+          path: upstream
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.41.9"
+          cache: true
+
+      - name: Assemble complete source
+        run: |
+          mkdir build-source
+          tar -C upstream --exclude=.git -cf - . | tar -C build-source -xf -
+          cp pubspec.yaml build-source/pubspec.yaml
+          cp android/app/src/main/AndroidManifest.xml build-source/android/app/src/main/AndroidManifest.xml
+          cp lib/main.dart build-source/lib/main.dart
+          cp lib/app/app_shell.dart build-source/lib/app/app_shell.dart
+          cp -a lib/premium build-source/lib/
+          cp lib/screens/about_screen.dart build-source/lib/screens/about_screen.dart
+          cp lib/screens/profile_screen.dart build-source/lib/screens/profile_screen.dart
+          mkdir -p build-source/tool
+          cp tool/make_promo.py build-source/tool/make_promo.py
+
+      - name: Install dependencies and build
+        working-directory: build-source
+        run: |
+          flutter pub get
+          flutter build apk --release --split-per-abi
+
+      - name: Upload arm64 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GymMane-custom-arm64
+          path: build-source/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          if-no-files-found: error
